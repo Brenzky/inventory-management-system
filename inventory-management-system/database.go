@@ -3,6 +3,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
+	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -10,7 +11,10 @@ import (
 var DB *sql.DB
 
 func ConnectDB() error {
-	dsn := "root:@tcp(127.0.0.1:3306)/inventory_db?parseTime=true"
+	dsn := os.Getenv("DB_DSN")
+if dsn == "" {
+    dsn = "root:@tcp(127.0.0.1:3306)/inventory_db?parseTime=true"
+}
 
 	var err error
 
