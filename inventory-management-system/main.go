@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 
@@ -32,11 +33,15 @@ func main() {
 			http.FileServer(http.Dir("static")),
 		),
 	)
+	port := os.Getenv("PORT")
+		if port == "" {
+    port = "8080"
+}
 
 	log.Println("Inventory Management System")
-	log.Println("Server berjalan di http://localhost:8080")
+	log.Println("Server berjalan di port " + port)
 
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
 
 // Menampilkan data barang
