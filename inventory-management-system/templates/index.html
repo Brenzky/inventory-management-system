@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>📦 Inventory</h2>
+    <a href="/">Dashboard</a>
+    <a href="/">Data Produk</a>
+    <a href="/add">Tambah Produk</a>
+</aside>
+
+<main class="main">
+
+    <div class="header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Selamat datang di Inventory Management System.</p>
+        </div>
+
+        <a href="/add" class="btn btn-primary">
+            + Tambah Barang
+        </a>
+    </div>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Produk</p>
+            <h2>{{len .Products}}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Stok Barang</p>
+            <h2>{{.TotalStock}}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Nilai Inventaris</p>
+            <h2>Rp {{printf "%.0f" .TotalValue}}</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Daftar Produk</h2>
+
+        <input
+            type="text"
+            id="search"
+            class="search"
+            placeholder="Cari nama barang..."
+            onkeyup="searchProduct()"
+        >
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="productTable">
+
+            {{range .Products}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.Name}}</td>
+                    <td>{{.Category}}</td>
+                    <td>{{.Stock}}</td>
+                    <td>Rp {{printf "%.0f" .Price}}</td>
+
+                    <td>
+                        <a href="/edit?id={{.ID}}"
+                           class="btn btn-edit">Edit</a>
+
+                        <form action="/delete" method="POST"
+                              style="display:inline"
+                              onsubmit="return confirm('Hapus barang ini?')">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="{{.ID}}">
+
+                            <button class="btn btn-delete"
+                                    type="submit">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {{else}}
+                <tr>
+                    <td colspan="6">Belum ada produk.</td>
+                </tr>
+            {{end}}
+
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+<script>
+function searchProduct() {
+    let input = document.getElementById("search");
+    let filter = input.value.toLowerCase();
+
+    let rows = document.querySelectorAll(
+        "#productTable tr"
+    );
+
+    rows.forEach(function(row) {
+        let text = row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
